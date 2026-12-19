@@ -28,6 +28,8 @@ EXTENSION_TO_CATEGORY: dict[str, Category] = {
     "mp3": Category.AUDIO,
     "wav": Category.AUDIO,
     "m4a": Category.AUDIO,
+    "opus": Category.AUDIO,
+    "ogg": Category.AUDIO,
     # Image
     "heic": Category.IMAGE,
     "jpg": Category.IMAGE,
@@ -59,6 +61,13 @@ EXTENSION_TO_CATEGORY: dict[str, Category] = {
     "rtf": Category.DOCUMENT,
     "pdf": Category.DOCUMENT,
 }
+
+# Cross-category conversions that are allowed on top of same-category ones.
+# Audio can become a video (e.g. a WhatsApp .opus voice note to .mp4): the
+# picture is a still image, or a black screen by default.
+ALLOWED_CROSS_CATEGORY: frozenset[tuple[Category, Category]] = frozenset(
+    {(Category.AUDIO, Category.VIDEO)}
+)
 
 # Alias mapping for extensions that should be treated identically
 # (e.g., jpeg -> jpg)
@@ -133,7 +142,7 @@ def get_category(path: str | Path) -> Category:
         ext_with_dot = f".{ext}" if ext else "(no extension)"
         raise ValueError(
             f"Unsupported file format: {ext_with_dot}\n"
-            f"Supported formats: {', '.join(sorted(set(EXTENSION_TO_CATEGORY.keys())))}"
+            f"Supported formats: {', '.join(get_supported_extensions())}"
         )
 
     return category
@@ -150,7 +159,7 @@ def get_supported_extensions(category: Optional[Category] = None) -> list[str]:
         List of supported extensions (normalized, without leading dot).
     """
     if category is None:
-        return sorted(set(EXTENSION_TO_CATEGORY.keys()))
+        return sorted(EXTENSION_TO_CATEGORY)
     return sorted(
         ext for ext, cat in EXTENSION_TO_CATEGORY.items() if cat == category
     )
