@@ -5,5 +5,5 @@ This package provides a thin wrapper around external tools (FFmpeg, ImageMagick,
 to convert files within the same category (audio, video, image, document, spreadsheet, presentation).
 """
 
-__version__ = "0.1.0"
+__version__ = "1.2.0"
 

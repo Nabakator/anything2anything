@@ -4,7 +4,7 @@ A minimalist Python CLI tool for converting files between formats within the sam
 
 ## Features
 
-- **Category-based conversion**: Only converts files within the same category (e.g., image to image, audio to audio)
+- **Category-based conversion**: Only converts files within the same category (e.g., image to image, audio to audio), plus audio to `.mp4`/`.mov` (over a black screen or an image of your choice)
 - **Multiple format support**: Supports audio, video, image, document, spreadsheet, and presentation formats
 - **Simple CLI**: Clean, intuitive command-line interface
 - **Extensible design**: Easy to add new formats by updating the category mappings
@@ -15,8 +15,8 @@ A minimalist Python CLI tool for converting files between formats within the sam
 
 This tool requires the following external command-line tools to be installed and available in your PATH:
 
-- **FFmpeg**: For audio and video conversions
-- **ImageMagick**: For image conversions
+- **FFmpeg** (including `ffprobe`): For audio and video conversions
+- **ImageMagick**: For image conversions and the `--image` option
 - **LibreOffice**: For document, spreadsheet, and presentation conversions
 
 Installation instructions:
@@ -74,6 +74,7 @@ anything2anything INPUT_PATH OUTPUT_PATH [options]
 ### Options
 
 - `--force`, `-f`: Overwrite output file if it already exists
+- `--image`, `-i`: Image to show when converting audio to video (default: black screen)
 - `--verbose`, `-v`: Print detailed information about the conversion process
 - `--help`: Show help message
 
@@ -97,6 +98,12 @@ anything2anything inputs/audio.m4a outputs/audio.mp3
 
 # Convert WAV to M4A
 anything2anything inputs/recording.wav outputs/recording.m4a
+
+# Convert a WhatsApp voice note to MP4 (black screen)
+anything2anything "inputs/WhatsApp Audio.opus" outputs/voice.mp4
+
+# Same, with your own image
+anything2anything "inputs/WhatsApp Audio.opus" outputs/voice.mp4 --image inputs/photo.jpg
 ```
 
 #### Video conversion
@@ -142,6 +149,8 @@ anything2anything inputs/presentation.pptx outputs/presentation.odp
 - `.mp3` - MPEG Audio Layer 3
 - `.wav` - Waveform Audio
 - `.m4a` - MPEG-4 Audio
+- `.opus` - Opus (e.g. WhatsApp voice notes)
+- `.ogg` - Ogg (written as Opus)
 
 ### Video
 - `.mov` - QuickTime Movie
